@@ -1,0 +1,9 @@
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:800px;margin:0 auto;padding:1.5rem}
+header nav{display:flex;gap:1rem;margin-bottom:1rem}
+input,textarea,select,button{font:inherit;padding:.5rem;margin:.25rem 0}
+button{cursor:pointer}
+.card{border:1px solid #ddd;border-radius:8px;padding:1rem;margin:.75rem 0}
+.front{font-weight:600;font-size:1.1rem}
+.back{color:#333;margin-top:.25rem}
+.ex{color:#0a5}
+.tr{color:#06c}

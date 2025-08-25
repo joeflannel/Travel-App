@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Card</h1>
+<div class="card">
+	<div class="front">{{ card.front }}</div>
+	<div class="back">{{ card.back }}</div>
+	{% if card.example_sentence %}<div class="ex">{{ card.example_sentence }}</div>{% endif %}
+	{% if card.translation %}<div class="tr">{{ card.translation }}</div>{% endif %}
+</div>
+<a href="/cards/review">Back to review</a>
+{% endblock %}
+
