@@ -13,11 +13,12 @@ An AI-assisted spaced repetition app for learning languages. Similar to Anki, bu
 ```bash
 cd Travel-App
 python3 -m venv .venv
-source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 # Optionally set OPENAI_API_KEY in .env
-python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 Open http://localhost:8000 in your browser.
@@ -34,3 +35,14 @@ Open http://localhost:8000 in your browser.
 ## Dev notes
 - On first run, the database and tables are created automatically.
 - No authentication yet; single-user local workflow to get started fast.
+
+## Docker
+
+```bash
+cd Travel-App
+docker build -t linguaflash .
+docker run --rm -p 8000:8000 -v %cd%/data:/app/data linguaflash   # Windows CMD
+# macOS/Linux: docker run --rm -p 8000:8000 -v "$PWD/data:/app/data" linguaflash
+```
+
+Open http://localhost:8000.

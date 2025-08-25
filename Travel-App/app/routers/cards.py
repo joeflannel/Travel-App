@@ -89,6 +89,17 @@ def submit_review(card_id: int, quality: int = Form(...)):
 	return RedirectResponse(url="/cards/review", status_code=303)
 
 
+@router.post("/{card_id}/delete")
+def delete_card(card_id: int):
+	with get_session() as session:
+		card = session.get(Card, card_id)
+		if not card:
+			raise HTTPException(status_code=404, detail="Card not found")
+		deck_id = card.deck_id
+		session.delete(card)
+		session.commit()
+	return RedirectResponse(url=f"/decks/{deck_id}", status_code=303)
+
 @router.post("/ai/example")
 async def ai_example(word: str = Form(...), language: str = Form("en"), translation_language: str = Form("en")):
 	generation = await generate_example_sentence(word=word, language=language, translation_language=translation_language)

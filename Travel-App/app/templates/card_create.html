@@ -19,8 +19,21 @@
 
 	<div>
 		<label>AI Example</label>
-		<div id="ai_result"></div>
-		<button id="ai_btn" type="button">Generate Example</button>
+		<div style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap">
+			<label>Sentence lang</label>
+			<select id="ai_lang">
+				<option value="en" selected>English (en)</option>
+				<option value="es">Español (es)</option>
+				<option value="fr">Français (fr)</option>
+			</select>
+			<label>Translation lang</label>
+			<select id="ai_tlang">
+				<option value="en" selected>English (en)</option>
+				<option value="es">Español (es)</option>
+				<option value="fr">Français (fr)</option>
+			</select>
+			<button id="ai_btn" type="button">Generate Example</button>
+		</div>
 	</div>
 
 	<label>Example sentence</label>
@@ -45,8 +58,12 @@
 		if (!word) return;
 		var form = new FormData();
 		form.append('word', word);
-		form.append('language', 'en');
-		form.append('translation_language', 'en');
+		var langEl = document.getElementById('ai_lang');
+		var tlangEl = document.getElementById('ai_tlang');
+		var lang = (langEl && 'value' in langEl) ? String(langEl.value||'en') : 'en';
+		var tlang = (tlangEl && 'value' in tlangEl) ? String(tlangEl.value||'en') : 'en';
+		form.append('language', lang);
+		form.append('translation_language', tlang);
 		var res = await fetch('/cards/ai/example', { method: 'POST', body: form });
 		var data = await res.json();
 		var exEl = document.getElementById('example_sentence');

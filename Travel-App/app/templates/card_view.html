@@ -7,7 +7,14 @@
 	{% if card.example_sentence %}<div class="ex">{{ card.example_sentence }}</div>{% endif %}
 	{% if card.translation %}<div class="tr">{{ card.translation }}</div>{% endif %}
 </div>
-<a href="/cards/review">Back to review</a>
+<form method="post" action="/cards/{{ card.id }}/delete" onsubmit="return confirm('Delete this card?');">
+	<button type="submit">Delete Card</button>
+</form>
+<p>
+	<a href="/decks/{{ deck.id }}">Back to deck</a>
+	|
+	<a href="/cards/review">Back to review</a>
+</p>
 {% endblock %}
 
 

@@ -12,10 +12,11 @@
 	</select>
 </form>
 
+
 {% if cards %}
 	{% for c in cards %}
-	<div class="card">
-		<div class="front">{{ c.front }}</div>
+	<details class="card" {% if loop.first %}open{% endif %}>
+		<summary class="front">{{ c.front }}</summary>
 		<div class="back">{{ c.back }}</div>
 		{% if c.example_sentence %}<div class="ex">{{ c.example_sentence }}</div>{% endif %}
 		{% if c.translation %}<div class="tr">{{ c.translation }}</div>{% endif %}
@@ -27,7 +28,7 @@
 			<button name="quality" value="4">4</button>
 			<button name="quality" value="5">5</button>
 		</form>
-	</div>
+	</details>
 	{% endfor %}
 {% else %}
 	<p>No cards due. 🎉</p>

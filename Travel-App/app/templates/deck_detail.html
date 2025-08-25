@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ deck.name }}</h1>
+<p>{{ deck.description }}</p>
+
+<form method="post" action="/decks/{{ deck.id }}/delete" onsubmit="return confirm('Delete deck and all its cards?');">
+	<button type="submit">Delete Deck</button>
+</form>
+
+<p><a href="/cards/create?deck_id={{ deck.id }}">Add Card</a></p>
+
+<h2>Cards</h2>
+<ul>
+	{% for c in cards %}
+	<li>
+		<a href="/cards/{{ c.id }}">{{ c.front }}</a> — {{ c.back }}
+		<form method="post" action="/cards/{{ c.id }}/delete" style="display:inline" onsubmit="return confirm('Delete this card?');">
+			<button type="submit">Delete</button>
+		</form>
+		{% if c.example_sentence %}<div class="ex">{{ c.example_sentence }}</div>{% endif %}
+	</li>
+	{% else %}
+	<li>No cards in this deck.</li>
+	{% endfor %}
+</ul>
+{% endblock %}
+
+

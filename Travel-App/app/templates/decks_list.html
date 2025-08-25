@@ -11,7 +11,7 @@
 <ul>
 	{% for deck in decks %}
 	<li>
-		<strong>{{ deck.name }}</strong>
+		<strong><a href="/decks/{{ deck.id }}">{{ deck.name }}</a></strong>
 		<div>{{ deck.description }}</div>
 		<a href="/cards/create?deck_id={{ deck.id }}">Add Card</a>
 	</li>
