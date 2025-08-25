@@ -1,0 +1,11 @@
+INFO:     Started server process [6501]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35582 - "GET /decks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:52942 - "GET /decks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:38262 - "GET /decks HTTP/1.1" 307 Temporary Redirect
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [6501]
