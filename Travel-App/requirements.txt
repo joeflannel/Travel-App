@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+sqlalchemy
+aiosqlite
+jinja2
+python-dotenv
+openai>=1.0.0
+httpx
+python-multipart
+

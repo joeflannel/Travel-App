@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create Card</h1>
+
+<form method="post" action="/cards/create">
+	<label>Deck</label>
+	<select name="deck_id" required>
+		<option value="">Select deck</option>
+		{% for d in decks %}
+		<option value="{{ d.id }}" {% if selected_deck_id==d.id %}selected{% endif %}>{{ d.name }}</option>
+		{% endfor %}
+	</select>
+
+	<label>Word/Phrase</label>
+	<input type="text" name="front" id="front" placeholder="e.g. serendipity" required />
+
+	<label>Meaning</label>
+	<input type="text" name="back" id="back" placeholder="e.g. luck that takes the form of finding valuable things not sought for" required />
+
+	<div>
+		<label>AI Example</label>
+		<div id="ai_result"></div>
+		<button id="ai_btn" type="button">Generate Example</button>
+	</div>
+
+	<label>Example sentence</label>
+	<textarea name="example_sentence" id="example_sentence" rows="3"></textarea>
+
+	<label>Translation</label>
+	<textarea name="translation" id="translation" rows="2"></textarea>
+
+	<button type="submit">Create</button>
+</form>
+
+<script>
+(function(){
+	var btn = document.getElementById('ai_btn');
+	if (!btn) return;
+	btn.addEventListener('click', async function(){
+		var frontEl = document.getElementById('front');
+		var word = '';
+		if (frontEl && typeof frontEl === 'object' && 'value' in frontEl) {
+			word = String(frontEl.value || '').trim();
+		}
+		if (!word) return;
+		var form = new FormData();
+		form.append('word', word);
+		form.append('language', 'en');
+		form.append('translation_language', 'en');
+		var res = await fetch('/cards/ai/example', { method: 'POST', body: form });
+		var data = await res.json();
+		var exEl = document.getElementById('example_sentence');
+		var trEl = document.getElementById('translation');
+		if (exEl && 'value' in exEl) exEl.value = data.sentence || '';
+		if (trEl && 'value' in trEl) trEl.value = data.translation || '';
+	});
+})();
+</script>
+{% endblock %}
